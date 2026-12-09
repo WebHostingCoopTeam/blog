@@ -6,7 +6,7 @@ const Card = ({ title, description, imgSrc, href }) => (
     <div
       className={`${
         imgSrc && 'h-full'
-      } overflow-hidden rounded-md border-2 border-gray-200/60 dark:border-gray-700/60`}
+      } border-brand-light/60 hover:border-brand dark:hover:border-brand-light overflow-hidden rounded-lg border-2 transition hover:shadow-lg dark:border-gray-700/60`}
     >
       {imgSrc &&
         (href ? (
@@ -31,7 +31,11 @@ const Card = ({ title, description, imgSrc, href }) => (
       <div className="p-6">
         <h2 className="mb-3 text-2xl leading-8 font-bold tracking-tight">
           {href ? (
-            <Link href={href} aria-label={`Link to ${title}`}>
+            <Link
+              href={href}
+              aria-label={`Link to ${title}`}
+              className="hover:text-brand-dark dark:hover:text-brand-light"
+            >
               {title}
             </Link>
           ) : (
