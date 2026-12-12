@@ -128,8 +128,9 @@ better hierarchy instead.
 
 ## Typography
 
-**Display/Body Font:** Raleway (loaded via `next/font/google` as
-`--font-raleway`, weights 300–800; the theme's `--whc-font-sans` consumes it,
+**Display/Body Font:** Raleway (self-hosted via
+`@fontsource-variable/raleway`, exposed as `--font-raleway`, variable
+weights covering 300–800; the theme's `--whc-font-sans` consumes it,
 falling back to Helvetica Neue/Arial/sans-serif)
 
 **Character:** One family, weight-driven hierarchy. Raleway's geometric-humanist
