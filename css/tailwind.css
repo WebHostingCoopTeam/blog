@@ -1,41 +1,24 @@
-@import 'tailwindcss';
+/*
+ * WHC brand theme (@webhostingcoop/whc-theme). Its Tailwind v4 entry
+ * imports tailwindcss and the design tokens itself, so it is the only
+ * Tailwind/theme import here — do not also import 'tailwindcss' (that
+ * would emit preflight and utilities twice). Palette source of truth is
+ * webhosting.coop (WHC blues, amber accent reconciled with copper, warm
+ * off-white background). Do not re-add hand-rolled brand tokens here;
+ * change them in the theme package so every WHC app stays in sync.
+ * base.css is deliberately not imported: it is the unlayered supplement
+ * for non-Tailwind consumers and would override dark-mode/prose styles.
+ */
+@import '@webhostingcoop/whc-theme/tailwind-v4.css';
 @plugin "@tailwindcss/forms";
 @plugin '@tailwindcss/typography';
 @source '../node_modules/pliny';
+/* next-themes toggles .dark on <html> (attribute="class"); keep dark:
+   utilities class-based rather than Tailwind v4's prefers-color-scheme. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Core theme configuration */
+/* Blog-local theme configuration (brand tokens come from whc-theme above) */
 @theme {
-  /* Font families */
-  --font-sans: var(--font-raleway), 'Raleway', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
-    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-
-  /* Colors - Co-op Technical Ledger (Deep Cobalt) */
-  --color-primary-50: #f0f7fc;
-  --color-primary-100: #dcecf8;
-  --color-primary-200: #b9d9f1;
-  --color-primary-300: #84bde7;
-  --color-primary-400: #3898e0;
-  --color-primary-500: #005a9c;
-  --color-primary-600: #00467a;
-  --color-primary-700: #003a66;
-  --color-primary-800: #002e52;
-  --color-primary-900: #07223b;
-  --color-primary-950: #041526;
-
-  /* Co-op Technical Ledger Accent (Signal Copper) */
-  --color-accent-50: #fff6ed;
-  --color-accent-100: #ffead5;
-  --color-accent-200: #ffd1aa;
-  --color-accent-300: #ffb074;
-  --color-accent-400: #f58220;
-  --color-accent-500: #d95d16;
-  --color-accent-600: #b84a0c;
-  --color-accent-700: #94390c;
-  --color-accent-800: #782e12;
-  --color-accent-900: #622712;
-  --color-accent-950: #361106;
-
   --color-gray-50: oklch(0.985 0.002 247.839);
   --color-gray-100: oklch(0.967 0.003 264.542);
   --color-gray-200: oklch(0.928 0.006 264.531);
@@ -79,41 +62,39 @@
 
   a,
   button {
-    outline-color: var(--color-primary-500);
+    @apply outline-primary-500;
   }
 
   a:focus-visible,
   button:focus-visible {
-    outline: 2px solid var(--color-primary-500);
+    @apply outline-2 outline-primary-500;
     outline-offset: 2px;
     border-radius: var(--radius-sm);
   }
 
   ::selection {
-    background-color: var(--color-primary-100);
-    color: var(--color-primary-950);
+    @apply bg-primary-100 text-primary-900;
   }
 
   .dark ::selection {
-    background-color: var(--color-primary-800);
-    color: var(--color-primary-50);
+    @apply bg-primary-800 text-primary-50;
   }
 
   input,
   textarea {
-    caret-color: var(--color-primary-500);
+    @apply caret-primary-500;
   }
 }
 
 @layer utilities {
   .prose {
     & a {
-      color: var(--color-primary-500);
+      @apply text-primary-500 underline-offset-2;
       &:hover {
-        color: var(--color-primary-600);
+        @apply text-primary-600;
       }
       & code {
-        color: var(--color-primary-400);
+        @apply text-primary-400;
       }
     }
     & :where(h1, h2) {
@@ -124,18 +105,18 @@
       font-weight: 600;
     }
     & :where(code):not(pre code) {
-      color: var(--color-primary-600);
+      @apply text-primary-600;
     }
   }
 
   .prose-invert {
     & a {
-      color: var(--color-primary-500);
+      @apply text-primary-500;
       &:hover {
-        color: var(--color-primary-400);
+        @apply text-primary-400;
       }
       & code {
-        color: var(--color-primary-400);
+        @apply text-primary-400;
       }
     }
     & :where(h1, h2, h3, h4, h5, h6) {

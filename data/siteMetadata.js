@@ -6,7 +6,7 @@ const siteMetadata = {
   description: 'A blog about tech at the WHC',
   language: 'en-us',
   theme: 'system', // system, dark or light
-  siteUrl: 'https://tech.webhosting.coop/',
+  siteUrl: 'https://blog.webhosting.coop/',
   siteRepo: 'https://github.com/WebHostingCoopTeam/blog',
   siteLogo: `${process.env.BASE_PATH || ''}/static/images/logo.png`,
   socialBanner: `${process.env.BASE_PATH || ''}/static/images/twitter-card.png`,

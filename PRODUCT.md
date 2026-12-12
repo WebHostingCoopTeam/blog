@@ -12,7 +12,7 @@ Primary readers are Webhosting.coop members, developers, and sysadmins following
 
 ## Product Purpose
 
-The Webhosting.coop Tech Blog (`WHCtechBlog`, `https://tech.webhosting.coop/`) publishes engineering notes, infrastructure updates, and technical writing from the Webhosting.coop team. Success means readers can quickly find, read, and reference technical posts, projects, and tags with clarity.
+The Webhosting.coop Tech Blog (`WHCtechBlog`, `https://blog.webhosting.coop/`) publishes engineering notes, infrastructure updates, and technical writing from the Webhosting.coop team. Success means readers can quickly find, read, and reference technical posts, projects, and tags with clarity.
 
 ## Positioning
 

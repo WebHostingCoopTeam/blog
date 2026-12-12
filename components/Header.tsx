@@ -21,14 +21,14 @@ const Header = () => {
   return (
     <div className="w-full">
       {/* Full-width edge-to-edge top utility bar */}
-      <div className="w-full border-b-2 border-sky-400 bg-[#0b2545] dark:border-sky-400 dark:bg-[#07192f]">
+      <div className="from-primary-800 to-primary-500 dark:from-primary-900 dark:to-primary-700 w-full border-b-2 border-accent-400 bg-gradient-to-r dark:border-accent-400">
         <div className="mx-auto flex w-full max-w-(--breakpoint-2xl) flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs font-semibold text-white/90 sm:px-6 lg:px-8 xl:px-12 dark:text-white/90">
           <div className="flex items-center space-x-4">
             <a
               href="https://webhosting.coop/about-coop"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white hover:text-sky-300 transition-colors"
+              className="hover:text-accent-200 text-white transition-colors"
             >
               What is a Cooperative?
             </a>
@@ -45,7 +45,7 @@ const Header = () => {
           <div className="flex items-center space-x-4">
             <a
               href="tel:8555122667"
-              className="hidden items-center gap-1 text-white/90 hover:text-sky-300 sm:inline-flex transition-colors"
+              className="hover:text-accent-200 hidden items-center gap-1 text-white/90 transition-colors sm:inline-flex"
             >
               855.512.2667
             </a>
@@ -53,7 +53,7 @@ const Header = () => {
               href="https://dashboard.webhosting.coop/index.php/login"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full bg-accent-500 hover:bg-accent-600 px-3.5 py-1 text-xs font-bold text-white shadow-sm transition-colors"
+              className="bg-accent-400 text-primary-900 hover:bg-accent-200 rounded px-3.5 py-1 text-xs font-bold shadow-sm transition-colors"
             >
               Login &rarr;
             </a>
@@ -62,7 +62,7 @@ const Header = () => {
       </div>
 
       {/* Main navigation bar edge-to-edge */}
-      <div className="w-full border-b border-gray-100 bg-white dark:border-gray-800 dark:bg-gray-950">
+      <div className="border-primary-100 w-full border-b bg-white dark:border-gray-800 dark:bg-gray-950">
         <div className="mx-auto flex w-full max-w-(--breakpoint-2xl) items-center justify-between py-6 px-4 sm:px-6 lg:px-8 xl:px-12">
           <Link href="/" aria-label={siteMetadata.headerTitle}>
             <div className="flex items-center justify-between">
@@ -102,20 +102,20 @@ const Header = () => {
       {/* Internet Cooperative Hero Banner inside max-width container (home only) */}
       {pathname === '/' && (
         <div className="mx-auto w-full max-w-(--breakpoint-2xl) px-4 sm:px-6 lg:px-8 xl:px-12">
-          <div className="my-6 overflow-hidden rounded-xl border border-gray-200/90 bg-[#041526] dark:border-gray-800">
+          <div className="bg-primary-900 my-6 overflow-hidden rounded-xl border border-gray-200/90 dark:border-gray-800">
             <div className="relative aspect-[21/9] w-full min-h-[220px] sm:min-h-[280px] md:min-h-[340px]">
               <img
                 src="/static/images/internet-cooperative-banner.jpg"
                 alt="Internet Cooperative - Non-Profit Web Hosting Association"
                 className="h-full w-full object-cover object-center"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#041526]/80 via-[#041526]/15 to-transparent" />
+              <div className="from-primary-900/80 via-primary-900/15 pointer-events-none absolute inset-0 bg-gradient-to-t to-transparent" />
               <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between px-5 py-4 sm:px-8 sm:py-6">
                 <div>
                   <p className="text-xs font-semibold tracking-wider text-accent-300 uppercase">
                     Webhosting.coop
                   </p>
-                  <p className="mt-0.5 text-base font-bold tracking-tight text-white sm:text-xl">
+                  <p className="mt-0.5 text-base font-bold tracking-tight text-balance text-white sm:text-xl">
                     Cooperative Infrastructure &amp; Engineering Notes
                   </p>
                 </div>

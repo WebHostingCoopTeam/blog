@@ -4,7 +4,7 @@ import SocialIcon from '@/components/social-icons'
 
 export default function Footer() {
   return (
-    <footer className="mt-16 border-t border-gray-200/80 pt-8 pb-12 dark:border-gray-800">
+    <footer className="border-primary-100 mt-16 border-t-2 pt-8 pb-12 dark:border-gray-800">
       <div className="flex flex-col items-center">
         <div className="mb-4 flex space-x-4">
           <SocialIcon kind="mail" href={`mailto:${siteMetadata.email}`} size={6} />
@@ -36,6 +36,15 @@ export default function Footer() {
             WebHosting.coop
           </a>
           <div>•</div>
+          <a
+            href="https://webhosting.coop/about-coop"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
+          >
+            What is a Cooperative?
+          </a>
+          <div>•</div>
           <Link
             href="/"
             className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
@@ -43,7 +52,7 @@ export default function Footer() {
             {siteMetadata.title}
           </Link>
         </div>
-        <div className="text-xs font-medium tracking-wide text-accent-600 dark:text-accent-400">
+        <div className="text-accent-700 dark:text-accent-400 text-xs font-medium tracking-wide">
           Internet ran &amp; member owned.
         </div>
       </div>
