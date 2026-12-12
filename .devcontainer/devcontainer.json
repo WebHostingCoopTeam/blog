@@ -4,9 +4,10 @@
     "memory": "8gb"
   },
   "waitFor": "onCreateCommand",
-  "updateContentCommand": "yarn",
+  "onCreateCommand": "corepack enable",
+  "updateContentCommand": "pnpm install",
   "postCreateCommand": "",
-  "postAttachCommand": "yarn dev",
+  "postAttachCommand": "pnpm dev",
   "customizations": {
     "codespaces": {
       "openFiles": ["data/blog/code-sample.mdx"]
