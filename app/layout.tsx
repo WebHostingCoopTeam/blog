@@ -1,8 +1,13 @@
 import 'css/tailwind.css'
+// Self-hosted Raleway (variable, weights 100-900, font-display: swap).
+// Previously next/font/google fetched the font from Google at build
+// time, which broke the GitHub Pages deploy; Fontsource ships the
+// woff2 files in node_modules so the build needs no network fetch.
+// css/tailwind.css points --font-raleway at 'Raleway Variable'.
+import '@fontsource-variable/raleway'
 import 'pliny/search/algolia.css'
 import 'remark-github-blockquote-alert/alert.css'
 
-import { Raleway } from 'next/font/google'
 import { Analytics, AnalyticsConfig } from 'pliny/analytics'
 import { SearchProvider, SearchConfig } from 'pliny/search'
 import Header from '@/components/Header'
@@ -12,13 +17,6 @@ import siteMetadata from '@/data/siteMetadata'
 import { themeInitScript } from '@webhostingcoop/whc-theme/presets'
 import { ThemeProvider } from '@webhostingcoop/whc-theme/react'
 import { Metadata } from 'next'
-
-const raleway = Raleway({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-raleway',
-  weight: ['300', '400', '500', '600', '700', '800'],
-})
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteMetadata.siteUrl),
@@ -64,11 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const basePath = process.env.BASE_PATH || ''
 
   return (
-    <html
-      lang={siteMetadata.language}
-      className={`${raleway.variable} scroll-smooth font-sans`}
-      suppressHydrationWarning
-    >
+    <html lang={siteMetadata.language} className="scroll-smooth font-sans" suppressHydrationWarning>
       <head>
         {/* No-FOUC: whc-theme stamps the resolved preset (data-theme,
             .dark class, --whc-* variables) on <html> before first paint;

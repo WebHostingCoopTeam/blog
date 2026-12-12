@@ -13,6 +13,15 @@
 @plugin "@tailwindcss/forms";
 @plugin '@tailwindcss/typography';
 @source '../node_modules/pliny';
+
+/* Self-hosted Raleway via @fontsource-variable/raleway (imported in
+   app/layout.tsx). The theme's --whc-font-sans consumes
+   var(--font-raleway, "Raleway"); next/font/google used to set this
+   variable, now it points at the Fontsource variable family
+   (weights 100-900, font-display: swap) with no build-time fetch. */
+:root {
+  --font-raleway: 'Raleway Variable';
+}
 /* Dark presets (whc-dark/oled/copper-ember) add .dark to <html> via
    the theme package's ThemeProvider/themeInitScript; its
    tailwind-v4.css already keys the dark: variant to that class, so
