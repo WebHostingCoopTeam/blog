@@ -27,14 +27,14 @@ Cooperative-owned infrastructure and transparent engineering notes—authentic t
 ## Capabilities and Constraints
 
 - Preserve the existing Next.js 15 + Contentlayer2 MDX publishing workflow (`data/blog/`, `data/authors/`, `data/siteMetadata.js`).
-- Support `system`, `dark`, and `light` themes via `next-themes`.
+- Support the shared `@webhostingcoop/whc-theme` presets and chooser (six presets; first visit follows the OS color scheme, a picked preset persists across `*.webhosting.coop`).
 - Maintain existing routes (`/`, `/blog`, `/tags`, `/projects`, `/about`) and RSS/sitemap/SEO metadata.
 
 ## Brand Commitments
 
 - Name: **Webhosting.coop Tech Blog** (`WHCtechBlog`)
 - Contact & repo: `tech@webhosting.coop`, `https://github.com/WebHostingCoopTeam/blog`
-- Existing logo asset: `data/logo.svg` and `public/static/images/logo.png`
+- Logo assets come from `@webhostingcoop/whc-theme` (`assets/new-logo.svg` / `assets/new-footer-logo.svg`); `public/static/images/logo.png` remains the site logo metadata.
 
 ## Evidence on Hand
 
@@ -49,5 +49,5 @@ Cooperative-owned infrastructure and transparent engineering notes—authentic t
 
 ## Accessibility & Inclusion
 
-- Support `light`, `dark`, and `system` color schemes.
+- Support the whc-theme light and dark preset families, defaulting to the OS color scheme on first visit.
 - Maintain accessible reading contrast, keyboard navigation, and semantic HTML structure across all blog and index pages.

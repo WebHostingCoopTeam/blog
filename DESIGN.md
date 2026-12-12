@@ -65,12 +65,15 @@ The blog is a **Read** surface: members, developers, and sysadmins reading
 engineering notes from the team that runs the infrastructure. Ambition here is
 precision and restraint — scannable post lists, comfortable long-form articles
 with code, math, and citations, and honest cooperative voice over marketing
-gloss. Light, dark, and system themes are all first-class.
+gloss. The shared theme chooser offers six presets (`whc-light`, `whc-dark`,
+`parchment`, `solarized`, `oled`, `copper-ember`); first visits follow
+`prefers-color-scheme` (WHC Light vs WHC Dark) and a picked preset
+persists across `*.webhosting.coop` via the theme package.
 
 **Key Characteristics:**
 
 - Reading comfort first: capped measure, generous leading, quiet chrome.
-- Brand color is rationed — links, focus, tags, and the utility bar; never
+- Brand color is rationed — links, focus, tags, and chrome accents; never
   large competing surfaces.
 - Flat, border-and-whitespace hierarchy; shadows only as hover feedback.
 - Dark mode is a designed state, not an inversion: `.dark` class semantics
@@ -89,32 +92,35 @@ above) and the dark-mode ground (`dark-bg` / `dark-text`).
 - **WHC Blue** (`primary-500`, theme token): links, focus rings, caret,
   selection tint, tag text. Hover deepens to `primary-600`; in dark mode
   links lighten to `primary-400` for legibility on `dark-bg`.
-- **Deep WHC Blue** (`primary-800` → `primary-500` gradient, theme tokens):
-  the top utility bar only — the one brand-gradient surface on the blog.
+- **Deep WHC Blue** (theme `--whc-primary-deep`): the package TopBar and
+  Footer surfaces; the brand gradient itself is a theme token, not a
+  blog-local surface.
 
 ### Secondary
 
-- **Amber** (`accent-400`, theme token): the Login call-to-action background
-  (deep-blue text on it), the utility bar's bottom rule, dark-mode tagline.
-  Hover lightens to `accent-200`. Amber is a signal, not a surface.
+- **Amber** (`accent-400`, theme token): small signals only — chrome
+  hover accents (package-owned), the footer tagline. Amber is a signal,
+  not a surface.
 - **Copper** (`accent-500`/`600`, theme tokens): saturated end of the accent
   ramp, reserved for small high-contrast marks; body-size accent text uses
   `accent-700` on light backgrounds to hold contrast.
 
 ### Neutral
 
-- **Warm Paper** (theme `--whc-bg`): page background in light mode; header
-  and cards sit on white above it.
-- **Dark Ground** (`dark-bg` override): page background in dark mode, with
-  `gray-950` header and `gray-900` card surfaces.
+- **Warm Paper** (theme `--whc-bg`): page background under the light
+  presets (`bg-bg` on `<body>`); cards sit on white above it.
+- **Dark Ground** (`dark-bg` override): blog card/surface ground under
+  the dark presets, whose `--whc-bg` repaints the page itself;
+  `gray-900` card surfaces.
 - **Cool Gray ramp** (frontmatter overrides): borders (`gray-200` light /
   `gray-800` dark), dividers, secondary text (`gray-500`–`600` light /
   `gray-400` dark), headings (`gray-900` / `gray-100`).
 
 ### Named Rules
 
-**The One Gradient Rule.** The brand gradient appears once, in the utility
-bar. Everything else is flat color, borders, and whitespace.
+**The One Gradient Rule.** No blog-local gradient surfaces; chrome
+surfaces are package-owned. Everything blog-local is flat color,
+borders, and whitespace.
 
 **The Rationed Accent Rule.** Amber/copper stays under roughly a tenth of any
 screen — a rule, a button, a tagline. If a layout needs more warmth, it needs
@@ -148,15 +154,18 @@ prose cap near 68ch even though chrome is edge-to-edge.
 
 ## Layout
 
-Edge-to-edge chrome, contained reading column. The utility bar and main nav
-span the viewport; content sits in a centered container
+Edge-to-edge chrome, contained reading column. The package `TopBar`,
+`Header`, and `Footer` (all `site="blog"`) span the viewport; content
+sits in a centered container
 (`max-w-(--breakpoint-2xl)`, padding `px-4 sm:px-6 lg:px-8 xl:px-12`). Post
 lists divide with hairlines (`gray-200/80` light, `gray-800` dark) and
 generous vertical rhythm (`py-10` per post); on `xl` the date becomes a
 left rail column. Cards flow 1→2→3 columns (`md`/`lg`). The home hero banner
-(21:9, min-height stepped by breakpoint) appears on `/` only. Primary
-navigation is `/`, `/blog`, `/tags`, `/projects`, `/about`, plus search and
-the theme chooser; mobile collapses nav into `MobileNav`.
+(21:9, min-height stepped by breakpoint) appears on `/` only, below the
+package header. Blog-local navigation (`/blog`, `/tags`, `/projects`,
+`/about`) plus search ride in the header's `localNav` slot alongside the
+unified cross-site nav; the package header's own menu button collapses
+nav on mobile. The footer sits full-width below the reading column.
 
 ## Elevation & Depth
 
@@ -169,24 +178,33 @@ and a soft shadow lifts the card as state feedback. The theme's
 ## Shapes
 
 Restrained corners: cards and the hero use 12px (`rounded-xl`), tag chips 6px,
-the Login CTA 4px, focus rings a 2px `primary-500` outline with 2px offset
+focus rings a 2px `primary-500` outline with 2px offset
 and small radius. No pill buttons, no decorative blobs or gradient meshes;
-the logo (`data/logo.svg`, the WHC `new-logo.svg`) is never recolored.
+the logo (the package `assets/new-logo.svg`, passed as `logoSrc`) is never recolored.
 
 ## Components
 
-Shared cross-site chrome (header/footer, theme chooser) comes from
-`@webhostingcoop/whc-theme` with `site="blog"`; blog-local nav, search, and
-the home hero integrate into it rather than forking it. Components below are
+Shared cross-site chrome comes from `@webhostingcoop/whc-theme` with
+`site="blog"`: `TopBar`, `Header` (with the `ThemeChooser`), and `Footer`,
+wired in `components/Header.tsx` / `components/Footer.tsx` with the
+package logos (`assets/new-logo.svg` / `assets/new-footer-logo.svg` via
+`?url` imports — plain `.svg` imports here are SVGR components). The
+chooser's presets, `ThemeProvider`, and no-FOUC `themeInitScript` are
+wired in `app/layout.tsx`; dark presets add `.dark` to `<html>`, which
+the package's Tailwind v4 entry keys the `dark:` variant to. Blog-local
+nav, search, social icons, and the home hero integrate through the
+chrome's `localNav` slots rather than forking it. Components below are
 the blog-specific deltas.
 
 ### Navigation
 
-- **Utility bar:** brand gradient, amber bottom rule, white text; cooperative
-  explainer and main-site links left, phone and amber Login CTA right.
-- **Main bar:** white (`gray-950` dark), `primary-100` bottom hairline, logo
-  plus `WHCtechBlog` wordmark left; nav links semibold `gray-800`/`gray-200`,
-  hover `primary-600`/`primary-400`; search, theme chooser, mobile nav right.
+- **TopBar (package):** phone, Townhall/Blog cross-site links, and the
+  dashboard login on the deep brand surface.
+- **Header (package):** logo, unified main-site nav (Hosting /
+  Membership / About / Contact on webhosting.coop) plus cross-site
+  links, then the blog-local slot (`/blog`, `/tags`, `/projects`,
+  `/about`, search), and the theme chooser. Page ground and text follow
+  the active preset (`bg-bg` / `text-body` on `<body>`).
 
 ### Chips
 
@@ -211,9 +229,10 @@ the blog-specific deltas.
 
 ### Footer
 
-- `primary-100` top rule (2px), social icons, cooperative tagline, links to
-  [webhosting.coop](https://webhosting.coop) and the cooperative explainer,
-  and the accent tagline "Internet ran & member owned."
+- Package footer on the deep brand surface: logo and cooperative blurb,
+  unified nav, cross-site links, phone, and dashboard login. The
+  blog-local slot carries the social icons, local links, the cooperative
+  explainer link, and the accent tagline "Internet ran & member owned."
 
 ## Do's and Don'ts
 

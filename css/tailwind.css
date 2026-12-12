@@ -13,9 +13,11 @@
 @plugin "@tailwindcss/forms";
 @plugin '@tailwindcss/typography';
 @source '../node_modules/pliny';
-/* next-themes toggles .dark on <html> (attribute="class"); keep dark:
-   utilities class-based rather than Tailwind v4's prefers-color-scheme. */
-@custom-variant dark (&:where(.dark, .dark *));
+/* Dark presets (whc-dark/oled/copper-ember) add .dark to <html> via
+   the theme package's ThemeProvider/themeInitScript; its
+   tailwind-v4.css already keys the dark: variant to that class, so
+   no local @custom-variant is needed. components.css (chooser +
+   chrome styles) also rides in through that import. */
 
 /* Blog-local theme configuration (brand tokens come from whc-theme above) */
 @theme {
