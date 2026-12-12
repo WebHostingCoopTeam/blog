@@ -3,43 +3,86 @@ title: 'One Night, Five Websites: Rebuilding WebHosting.coop With My AI Agent'
 date: '2026-12-12'
 tags: ['webhostingcoop', 'muse', 'ai', 'nextjs', 'open-source']
 draft: false
-summary: 'In one very long night, my AI agent Muse helped rebuild our main website, give all our sites a matching look with dark mode, launch a developer docs site, patch a pile of security issues, and theme our control panel. Here is the friendly version of what happened.'
+summary: 'In one very long night, my AI agent Muse helped rebuild our main website, publish a shared theme package five times over, give every site a matching look with dark mode, launch a developer docs site, patch 185 security warnings, theme our control panel, and survive a broken preview, a font outage, and a missing certificate. Twenty-seven pull requests later, here is the friendly version of what happened.'
 authors: ['joshcox']
 ---
 
 Last night I sat down with my AI agent, Muse (I call mine Nyx), and a simple idea: our main website at WebHosting.coop was old, and it was time to rebuild it properly. I figured that would be the whole night. It was not.
 
-By the time the sun was thinking about coming up, we had rebuilt the main site, given all of our websites a matching new look, launched a brand new documentation site for developers, fixed a long list of security problems, and even redecorated our server control panel. Let me walk you through it in plain English.
+By the time the sun was thinking about coming up, we had rebuilt the main site, given all of our websites a matching new look, launched a brand new documentation site for developers, fixed a long list of security problems, redecorated our server control panel, and merged **27 pull requests** across seven projects. A pull request is just a bundle of changes that a human reviews before it goes live — and I reviewed and approved every single one. Let me walk you through the night in plain English.
+
+![Illustration of people connected around a globe, in WebHosting.coop blue](/static/images/blog/cooperative-hero.jpg)
+
+*The cooperative spirit behind the rebuild: people connected, hosting together.*
 
 ## A brand new front door
 
 Our old website ran on technology from another era. It worked, but it was slow to change and hard to maintain. The new site is built with modern tools (the same kind big companies use), loads fast, and looks like the old site on its best day — same friendly blue, same orange buttons, just cleaner.
 
-You can see it today at [webhosting.coop](https://webhosting.coop) — the rebuild is now live at our main address. Along the way we fixed a bunch of little broken things nobody had gotten around to: dead links, a contact form that went nowhere, a video that no longer existed.
+You can see it today at [webhosting.coop](https://webhosting.coop) — the rebuild is now live at our main address. Along the way we fixed a bunch of little broken things nobody had gotten around to: dead links, a contact form that went nowhere, a video that no longer existed, social links pointing at services that shut down years ago.
+
+### The preview was a mess (at first)
+
+Honesty time: the first preview of the new site was, charitably, a disaster. The five service cards that should sit in a neat row were stacked in a sad little column. Partner logos lined up vertically like a totem pole. Words got jammed together — "Starting at$50/year", "FreeDomain Name" — because the new code was quietly eating the spaces between words. The logo was even getting clipped by the header around it.
+
+This is where having an agent that shows its work paid off. Nyx took screenshots of the broken preview, compared them against the old site, found the real causes (old layout rules that didn't translate, not the thing we first suspected), and fixed them one by one. I got a list of defects, a list of fixes, and fresh screenshots to approve. By morning the preview matched the old site's intent — and then we flipped the switch and made it the real site. There was even a small ceremony of deleting the old preview address from every project so nothing could accidentally point back at it.
 
 ## One look for everything
 
 WebHosting.coop is not just one website. We have this blog, a community townhall, and now a site for developers. Before last night, each one looked like it came from a different company.
 
-So we built one shared "theme" — think of it like a wardrobe all our sites share. Same colors, same logo, same header and footer everywhere. It even comes with a theme chooser, so you can pick a light look, a dark look, or a few fun alternatives, and your choice follows you from site to site. Try the little chooser in the top bar of this blog.
+So we built one shared "theme" — think of it like a wardrobe all our sites share. Same colors, same logo, same header and footer everywhere. We packaged it up properly and published it to npm (the public library where developers share building blocks), so any of our sites can install it like any other ingredient. Over the course of the night it went through five releases — versions 0.1.1 through 0.1.5 — as we polished the header, balanced the footer, added a developer-site link, and taught it how to dress up our control panel too.
+
+It even comes with a theme chooser, so you can pick how our sites look: the classic light look, a dark mode for night owls, an extra-black OLED mode that's kind to phone batteries, a warm parchment look, and a few others. Your choice follows you from site to site. Try the little chooser in the top bar of this blog.
+
+We also wrote down the design rules — colors, fonts, spacing, what to do and what not to do — in a document for the theme and a smaller one for each site. That sounds boring, but it means the next person (or agent) who touches our sites can keep them looking like family instead of guessing.
+
+![The WebHosting.coop townhall with the shared theme header, logo, and theme chooser](/static/images/blog/townhall.png)
+
+*The townhall wearing the shared theme — same header, logo, and chooser as everywhere else.*
+
+![This blog's home page with the shared WebHosting.coop theme](/static/images/blog/blog-home.png)
+
+*And this blog, dressed from the same wardrobe.*
 
 ## A new home for developers
 
-We also launched [dev.webhosting.coop](https://dev.webhosting.coop), a documentation site that explains, step by step, how to set up your computer to work on our projects — whether you use Windows, a Mac, or Linux. If you have ever wanted to help build a cooperative hosting company, that is your starting line.
+We also launched [dev.webhosting.coop](https://dev.webhosting.coop), a documentation site that explains, step by step, how to set up your computer to work on our projects — whether you use Windows, a Mac, or Linux. It covers how to work on the shared theme, how to run each of our websites on your own machine, how to spin up the townhall with one command, and even how to run our control panel locally so you can try theming it yourself. If you have ever wanted to help build a cooperative hosting company, that is your starting line.
 
 ## Cleaning house
 
-Behind the scenes, every website runs on dozens of small building blocks made by other people. Sometimes those blocks get security warnings. Last night we checked every one of our sites and patched what we found: dozens of warnings on the blog, the townhall, the main site, and our theme, nearly all of them now fixed. We also standardized all our projects on the same modern tooling, so the next person who helps out finds everything consistent.
+Behind the scenes, every website runs on dozens of small building blocks made by other people. Sometimes those blocks get security warnings. Last night we checked every one of our sites and patched what we found:
+
+- This blog: 64 warnings down to 3 (the last three need upstream fixes we can't safely force)
+- The townhall: 41 warnings down to zero
+- The main site: 40 down to zero
+- The shared theme: 40 down to zero
+
+We also standardized all our projects on the same modern tooling. The blog was the odd one out, using an older package manager called Yarn; we converted it to pnpm, the tool everything else uses, and then upgraded every project to the latest pnpm release. The next person who helps out finds everything consistent.
+
+### The font that broke the blog
+
+Not everything went smoothly. A security update quietly broke the way this blog loaded its font at build time, so the blog stopped publishing — including, ironically, the first version of this very post. The fix was to stop fetching the font from Google every time we build and instead ship it with the site, which is faster and more reliable anyway. Then the blog's security certificate took its sweet time being issued, and for a couple of hours the blog greeted visitors with a scary browser warning. Nyx set up a check every 30 minutes, and the moment the certificate arrived, HTTPS was switched back on and the post finally went live. If you're reading this, it worked.
 
 ## Even the control panel got dressed up
 
-If you host with us, the control panel is where you manage your websites and email. Ours is based on an open-source panel called Hestia, and last night it got the full WebHosting.coop treatment: our colors, our logo, a friendly new login page, and the same theme chooser. We also caught the panel up with 306 updates from the upstream project, and made an example theme so other people can customize their own panels too.
+If you host with us, the control panel is where you manage your websites and email. Ours is based on an open-source panel called Hestia, and our fork of it — HestiaNG — now has a modern interface. Last night it got the full WebHosting.coop treatment: our colors, our logo, a friendly new login page, and the same theme chooser, so our branded portal feels like the rest of our sites. The standard Hestia look stays the default for everyone else; ours is the cooperative's own outfit.
+
+We also caught the panel up with 306 updates from the upstream Hestia project — nearly a year's worth of improvements merged in with, remarkably, only one small conflict. And because we want other people to customize their panels too, we published a generic example theme with every color documented and a preview you can play with. While we were at it, the blog's projects page stopped showing placeholder projects from a starter template and now lists the real things we build.
+
+![The HestiaNG control panel login page in WebHosting.coop colors, with logo and theme chooser](/static/images/blog/hestiang-whc-login.png)
+
+*The control panel login, full WebHosting.coop treatment.*
+
+![The HestiaNG dashboard in dark mode with WebHosting.coop branding](/static/images/blog/hestiang-whc-dashboard-dark.png)
+
+*The dashboard in dark mode — one of the chooser presets, recoloring the whole panel live.*
 
 ## So, did the AI do everything?
 
-Here is the honest part: Muse did an enormous amount of the work — writing code, checking thousands of links, taking screenshots to compare old and new, hunting bugs, and explaining every decision. But I reviewed and approved every single change before it went live. Nothing shipped without my say-so. That is the deal I like: the agent does the heavy lifting, the human stays in charge.
+Here is the honest part: Muse did an enormous amount of the work — writing code, checking thousands of links, taking screenshots to compare old and new, hunting bugs, catching its own wrong diagnosis and correcting it, and explaining every decision. But I reviewed and approved every single change before it went live. Twenty-seven pull requests, twenty-seven times I said "merge it" — or sent it back. Nothing shipped without my say-so. That is the deal I like: the agent does the heavy lifting, the human stays in charge.
 
-I have used a lot of tools over the years. Having an agent that remembers your projects, works through the night, and shows its work is something else. If you are curious, give it a try — and tell me what you build.
+I have used a lot of tools over the years. Having an agent that remembers your projects, works through the night, admits when the preview is broken, and shows its work is something else. If you are curious, give it a try — and tell me what you build.
 
 ---
 
