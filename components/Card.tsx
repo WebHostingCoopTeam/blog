@@ -6,7 +6,7 @@ const Card = ({ title, description, imgSrc, href }) => (
     <div
       className={`${
         imgSrc && 'h-full'
-      } overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xs transition-all hover:border-primary-300 hover:shadow-md dark:border-gray-800 dark:bg-gray-900/60 dark:hover:border-primary-700`}
+      } hover:border-primary-300 dark:hover:border-primary-700 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xs transition-all hover:shadow-md dark:border-gray-800 dark:bg-gray-900/60`}
     >
       {imgSrc &&
         (href ? (
@@ -46,7 +46,7 @@ const Card = ({ title, description, imgSrc, href }) => (
         {href && (
           <Link
             href={href}
-            className="inline-flex items-center text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 text-base leading-6 font-semibold"
+            className="text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 inline-flex items-center text-base leading-6 font-semibold"
             aria-label={`Link to ${title}`}
           >
             Learn more &rarr;

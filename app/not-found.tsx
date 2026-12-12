@@ -15,7 +15,7 @@ export default function NotFound() {
         <p className="mb-8">But dont worry, you can find plenty of other things on our homepage.</p>
         <Link
           href="/"
-          className="inline-block rounded-full bg-primary-600 px-5 py-2.5 text-sm font-bold text-white shadow-xs transition-colors duration-150 hover:bg-primary-700 focus:outline-hidden dark:bg-primary-500 dark:hover:bg-primary-600"
+          className="bg-primary-600 hover:bg-primary-700 dark:bg-primary-500 dark:hover:bg-primary-600 inline-block rounded-full px-5 py-2.5 text-sm font-bold text-white shadow-xs transition-colors duration-150 focus:outline-hidden"
         >
           Back to homepage &rarr;
         </Link>

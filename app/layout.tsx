@@ -9,7 +9,8 @@ import Header from '@/components/Header'
 import SectionContainer from '@/components/SectionContainer'
 import Footer from '@/components/Footer'
 import siteMetadata from '@/data/siteMetadata'
-import { ThemeProviders } from './theme-providers'
+import { themeInitScript } from '@webhostingcoop/whc-theme/presets'
+import { ThemeProvider } from '@webhostingcoop/whc-theme/react'
 import { Metadata } from 'next'
 
 const raleway = Raleway({
@@ -65,9 +66,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang={siteMetadata.language}
-      className={`${raleway.variable} font-sans scroll-smooth`}
+      className={`${raleway.variable} scroll-smooth font-sans`}
       suppressHydrationWarning
     >
+      <head>
+        {/* No-FOUC: whc-theme stamps the resolved preset (data-theme,
+            .dark class, --whc-* variables) on <html> before first paint;
+            suppressHydrationWarning above covers those attributes. */}
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <link
         rel="apple-touch-icon"
         sizes="76x76"
@@ -89,26 +96,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <link
         rel="mask-icon"
         href={`${basePath}/static/favicons/safari-pinned-tab.svg`}
-        color="#5bbad5"
+        color="#0c719e"
       />
-      <meta name="msapplication-TileColor" content="#000000" />
-      <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff" />
-      <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000" />
+      <meta name="msapplication-TileColor" content="#083f59" />
+      <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f7f4" />
+      <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121417" />
       <link rel="alternate" type="application/rss+xml" href={`${basePath}/feed.xml`} />
-      <body
-        className="bg-[#f8f7f4] text-[#18181b] antialiased dark:bg-[#121417] dark:text-[#f4f4f5]"
-        suppressHydrationWarning
-      >
-        <ThemeProviders>
+      <body className="bg-bg text-body antialiased" suppressHydrationWarning>
+        <ThemeProvider>
           <Analytics analyticsConfig={siteMetadata.analytics as AnalyticsConfig} />
           <SearchProvider searchConfig={siteMetadata.search as SearchConfig}>
             <Header />
             <SectionContainer>
               <main className="mb-auto">{children}</main>
-              <Footer />
             </SectionContainer>
+            <Footer />
           </SearchProvider>
-        </ThemeProviders>
+        </ThemeProvider>
       </body>
     </html>
   )

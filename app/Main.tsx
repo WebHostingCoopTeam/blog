@@ -37,10 +37,10 @@ export default function Home({ posts }) {
                     <div className="space-y-4 xl:col-span-3">
                       <div className="space-y-3">
                         <div>
-                          <h2 className="text-2xl leading-8 font-bold tracking-tight">
+                          <h2 className="text-2xl leading-8 font-bold tracking-tight text-balance">
                             <Link
                               href={`/blog/${slug}`}
-                              className="text-gray-900 transition-colors hover:text-primary-500 dark:text-gray-100 dark:hover:text-primary-400"
+                              className="hover:text-primary-500 dark:hover:text-primary-400 text-gray-900 transition-colors dark:text-gray-100"
                             >
                               {title}
                             </Link>
@@ -58,7 +58,7 @@ export default function Home({ posts }) {
                       <div className="text-sm leading-6 font-semibold">
                         <Link
                           href={`/blog/${slug}`}
-                          className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
+                          className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400 underline-offset-4 hover:underline"
                           aria-label={`Read more: "${title}"`}
                         >
                           Read more &rarr;

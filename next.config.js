@@ -98,7 +98,17 @@ module.exports = () => {
     webpack: (config, options) => {
       config.module.rules.push({
         test: /\.svg$/,
-        use: ['@svgr/webpack'],
+        oneOf: [
+          {
+            // `*.svg?url` imports are asset URLs (whc-theme chrome
+            // logoSrc); plain `*.svg` imports stay SVGR components.
+            resourceQuery: /url/,
+            type: 'asset/resource',
+          },
+          {
+            use: ['@svgr/webpack'],
+          },
+        ],
       })
 
       return config
