@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Developer documentation
+    url: https://dev.webhosting.coop
+    about: Setup and development docs for WebHosting.coop properties.
+  - name: WebHosting.coop support
+    url: https://webhosting.coop/support
+    about: Account, billing, and hosting support (not GitHub issues).

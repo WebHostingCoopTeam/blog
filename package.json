@@ -1,7 +1,17 @@
 {
-  "name": "tailwind-nextjs-starter-blog",
-  "version": "2.4.0",
+  "name": "whc-tech-blog",
+  "version": "1.0.0",
   "private": true,
+  "description": "WebHosting.coop tech blog — Next.js and Tailwind CSS, published at blog.webhosting.coop",
+  "homepage": "https://blog.webhosting.coop",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/WebHostingCoopTeam/blog.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "next dev",
     "dev": "cross-env INIT_CWD=$PWD next dev",
