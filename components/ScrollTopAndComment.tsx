@@ -5,27 +5,37 @@ import { useEffect, useState } from 'react'
 
 const ScrollTopAndComment = () => {
   const [show, setShow] = useState(false)
+  const [progress, setProgress] = useState(0)
 
   useEffect(() => {
     const handleWindowScroll = () => {
-      if (window.scrollY > 50) setShow(true)
-      else setShow(false)
+      const scrollY = window.scrollY
+      setShow(scrollY > 50)
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight
+      setProgress(docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0)
     }
 
-    window.addEventListener('scroll', handleWindowScroll)
+    handleWindowScroll()
+    window.addEventListener('scroll', handleWindowScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleWindowScroll)
   }, [])
 
   const handleScrollTop = () => {
-    window.scrollTo({ top: 0 })
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
   const handleScrollToComment = () => {
     document.getElementById('comment')?.scrollIntoView()
   }
   return (
-    <div
-      className={`fixed right-8 bottom-8 hidden flex-col gap-3 ${show ? 'md:flex' : 'md:hidden'}`}
-    >
+    <>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed top-0 left-0 z-50 h-0.5 bg-gradient-to-r from-primary-500 to-accent-500 transition-[width] duration-150 ease-out motion-reduce:transition-none"
+        style={{ width: `${progress}%` }}
+      />
+      <div
+        className={`fixed right-8 bottom-8 hidden flex-col gap-3 ${show ? 'md:flex' : 'md:hidden'}`}
+      >
       {siteMetadata.comments?.provider && (
         <button
           aria-label="Scroll To Comment"
@@ -54,7 +64,8 @@ const ScrollTopAndComment = () => {
           />
         </svg>
       </button>
-    </div>
+      </div>
+    </>
   )
 }
 

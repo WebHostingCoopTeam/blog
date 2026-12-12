@@ -1,3 +1,6 @@
+'use client'
+
+import { usePathname } from 'next/navigation'
 import siteMetadata from '@/data/siteMetadata'
 import headerNavLinks from '@/data/headerNavLinks'
 import Logo from '@/data/logo.svg'
@@ -8,6 +11,7 @@ import SearchButton from './SearchButton'
 
 
 const Header = () => {
+  const pathname = usePathname()
   let headerClass =
     'flex items-center w-full bg-white dark:bg-gray-950 justify-between py-6 border-b border-gray-100 dark:border-gray-800'
   if (siteMetadata.stickyNav) {
@@ -95,18 +99,31 @@ const Header = () => {
         </div>
       </div>
 
-      {/* Internet Cooperative Hero Banner inside max-width container */}
-      <div className="mx-auto w-full max-w-(--breakpoint-2xl) px-4 sm:px-6 lg:px-8 xl:px-12">
-        <div className="my-6 overflow-hidden rounded-2xl border border-gray-200 shadow-sm transition-all hover:shadow-md dark:border-gray-800">
-          <div className="relative aspect-[21/9] w-full min-h-[220px] sm:min-h-[280px] md:min-h-[340px] bg-[#071326]">
-            <img
-              src="/static/images/internet-cooperative-banner.jpg"
-              alt="Internet Cooperative - Non-Profit Web Hosting Association"
-              className="h-full w-full object-cover object-center"
-            />
+      {/* Internet Cooperative Hero Banner inside max-width container (home only) */}
+      {pathname === '/' && (
+        <div className="mx-auto w-full max-w-(--breakpoint-2xl) px-4 sm:px-6 lg:px-8 xl:px-12">
+          <div className="my-6 overflow-hidden rounded-xl border border-gray-200/90 bg-[#041526] dark:border-gray-800">
+            <div className="relative aspect-[21/9] w-full min-h-[220px] sm:min-h-[280px] md:min-h-[340px]">
+              <img
+                src="/static/images/internet-cooperative-banner.jpg"
+                alt="Internet Cooperative - Non-Profit Web Hosting Association"
+                className="h-full w-full object-cover object-center"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#041526]/80 via-[#041526]/15 to-transparent" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between px-5 py-4 sm:px-8 sm:py-6">
+                <div>
+                  <p className="text-xs font-semibold tracking-wider text-accent-300 uppercase">
+                    Webhosting.coop
+                  </p>
+                  <p className="mt-0.5 text-base font-bold tracking-tight text-white sm:text-xl">
+                    Cooperative Infrastructure &amp; Engineering Notes
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </div>
   )
 }

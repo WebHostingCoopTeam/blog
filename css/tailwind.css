@@ -10,31 +10,31 @@
   --font-sans: var(--font-raleway), 'Raleway', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
     'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
-  /* Colors - WebHosting.coop Blue Theme */
-  --color-primary-50: #eff8ff;
-  --color-primary-100: #dbeafe;
-  --color-primary-200: #bfdbfe;
-  --color-primary-300: #93c5fd;
-  --color-primary-400: #38bdf8;
-  --color-primary-500: #0071bb;
-  --color-primary-600: #0060a0;
-  --color-primary-700: #087fc4;
-  --color-primary-800: #004b7f;
-  --color-primary-900: #1e4772;
-  --color-primary-950: #0b2545;
+  /* Colors - Co-op Technical Ledger (Deep Cobalt) */
+  --color-primary-50: #f0f7fc;
+  --color-primary-100: #dcecf8;
+  --color-primary-200: #b9d9f1;
+  --color-primary-300: #84bde7;
+  --color-primary-400: #3898e0;
+  --color-primary-500: #005a9c;
+  --color-primary-600: #00467a;
+  --color-primary-700: #003a66;
+  --color-primary-800: #002e52;
+  --color-primary-900: #07223b;
+  --color-primary-950: #041526;
 
-  /* WebHosting.coop Accent Contrast (Orange) */
-  --color-accent-50: #fff7ed;
-  --color-accent-100: #ffedd5;
-  --color-accent-200: #fed7aa;
-  --color-accent-300: #fdba74;
-  --color-accent-400: #fb923c;
-  --color-accent-500: #f58220;
-  --color-accent-600: #df6b26;
-  --color-accent-700: #c2410c;
-  --color-accent-800: #9a3412;
-  --color-accent-900: #7c2d12;
-  --color-accent-950: #431407;
+  /* Co-op Technical Ledger Accent (Signal Copper) */
+  --color-accent-50: #fff6ed;
+  --color-accent-100: #ffead5;
+  --color-accent-200: #ffd1aa;
+  --color-accent-300: #ffb074;
+  --color-accent-400: #f58220;
+  --color-accent-500: #d95d16;
+  --color-accent-600: #b84a0c;
+  --color-accent-700: #94390c;
+  --color-accent-800: #782e12;
+  --color-accent-900: #622712;
+  --color-accent-950: #361106;
 
   --color-gray-50: oklch(0.985 0.002 247.839);
   --color-gray-100: oklch(0.967 0.003 264.542);
@@ -84,9 +84,24 @@
 
   a:focus-visible,
   button:focus-visible {
-    outline: 2px solid;
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
     border-radius: var(--radius-sm);
-    outline-color: var(--color-primary-500);
+  }
+
+  ::selection {
+    background-color: var(--color-primary-100);
+    color: var(--color-primary-950);
+  }
+
+  .dark ::selection {
+    background-color: var(--color-primary-800);
+    color: var(--color-primary-50);
+  }
+
+  input,
+  textarea {
+    caret-color: var(--color-primary-500);
   }
 }
 
@@ -109,7 +124,7 @@
       font-weight: 600;
     }
     & :where(code):not(pre code) {
-      color: var(--color-indigo-500);
+      color: var(--color-primary-600);
     }
   }
 
