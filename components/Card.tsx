@@ -2,11 +2,11 @@ import Image from './Image'
 import Link from './Link'
 
 const Card = ({ title, description, imgSrc, href }) => (
-  <div className="md max-w-[544px] p-4 md:w-1/2">
+  <div className="p-4 md:w-1/2 lg:w-1/3">
     <div
       className={`${
         imgSrc && 'h-full'
-      } border-brand-light/60 hover:border-brand dark:hover:border-brand-light overflow-hidden rounded-lg border-2 transition hover:shadow-lg dark:border-gray-700/60`}
+      } overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xs transition-all hover:border-primary-300 hover:shadow-md dark:border-gray-800 dark:bg-gray-900/60 dark:hover:border-primary-700`}
     >
       {imgSrc &&
         (href ? (
@@ -34,7 +34,7 @@ const Card = ({ title, description, imgSrc, href }) => (
             <Link
               href={href}
               aria-label={`Link to ${title}`}
-              className="hover:text-brand-dark dark:hover:text-brand-light"
+              className="hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
             >
               {title}
             </Link>
@@ -42,11 +42,11 @@ const Card = ({ title, description, imgSrc, href }) => (
             title
           )}
         </h2>
-        <p className="prose mb-3 max-w-none text-gray-500 dark:text-gray-400">{description}</p>
+        <p className="prose mb-4 max-w-none text-gray-600 dark:text-gray-300">{description}</p>
         {href && (
           <Link
             href={href}
-            className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400 text-base leading-6 font-medium"
+            className="inline-flex items-center text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 text-base leading-6 font-semibold"
             aria-label={`Link to ${title}`}
           >
             Learn more &rarr;
