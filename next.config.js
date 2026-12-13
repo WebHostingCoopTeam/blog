@@ -67,6 +67,8 @@ module.exports = () => {
     output,
     basePath,
     reactStrictMode: true,
+    // Next 16 otherwise writes a generated AGENTS.md into the repo on dev.
+    agentRules: false,
     trailingSlash: true,
     turbopack: {
       root: process.cwd(),
