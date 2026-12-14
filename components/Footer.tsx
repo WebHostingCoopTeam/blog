@@ -1,3 +1,5 @@
+'use client'
+
 import { Footer as WhcFooter } from '@webhostingcoop/whc-theme/chrome'
 import footerLogoUrl from '@webhostingcoop/whc-theme/assets/new-footer-logo.svg?url'
 import Link from './Link'
