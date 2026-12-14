@@ -66,3 +66,26 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      # Post-deploy smoke check: on 2026-12-13 some Pages CDN edges
+      # served a cached 0-byte homepage (ETag "...-0") while every
+      # build/deploy check was green, so the blog rendered blank.
+      # Fetch the homepage the way a browser does (gzip) several
+      # times and fail loudly if any response is empty or missing
+      # the site title, instead of silently shipping a blank page.
+      - name: Smoke check deployed homepage
+        run: |
+          sleep 30
+          for i in 1 2 3 4 5; do
+            body=$(curl -fsS --compressed -H 'Accept-Encoding: gzip, deflate, br' https://blog.webhosting.coop/)
+            size=${#body}
+            echo "attempt $i: $size bytes"
+            if [ "$size" -lt 10000 ]; then
+              echo "::error::Homepage response suspiciously small ($size bytes)"
+              exit 1
+            fi
+            case "$body" in
+              *"WebHosting.coop"*) ;;
+              *) echo "::error::Homepage missing site title"; exit 1 ;;
+            esac
+            sleep 5
+          done
